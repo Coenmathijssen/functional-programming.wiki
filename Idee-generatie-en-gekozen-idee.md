@@ -1,8 +1,10 @@
 Met het praatje van Rick in mijn achterhoofd ben ik bezig geweest met de idee generatie.
+
 ![idee generatie-1](https://user-images.githubusercontent.com/43337909/68127646-9410c080-ff16-11e9-9f87-aecea005ac8c.jpg)
 ![idee generatie-2](https://user-images.githubusercontent.com/43337909/68127703-b276bc00-ff16-11e9-8d27-709fa0efcf81.jpg)
 
 Ik heb uiteindelijk gekozen voor het 4e idee van de idee generatie:
+
 ![idee generatie-2](https://user-images.githubusercontent.com/43337909/68127703-b276bc00-ff16-11e9-8d27-709fa0efcf81.jpg)
 Bij het rad van fortuin zijn twee schijven aanwezig. Één voor jaartallen (tussen jaartal X en Y) en één voor een bepaalde categorie. Met een spin gaan beide schijven draaien en stoppen ze op een willekeurige waarde. Vervolgens worden hier de bijpassende objecten voor opgehaald en geplaatst op de wereldkaart via GEO coördinaten. 
 
