@@ -34,4 +34,32 @@ Na de live coding van Laurens leek het mij een mooie oefening om de studieschuld
 Hier ben ik, tot het frustrerende toe,  het gros van de dag mee bezig geweest. Het lukte mij maar niet om de query  goed in te laden. Eerst heb ik geprobeerd de data gewoon als JSON te downloaden vanuit SPARQL. Om dit vervolgens in mijn project te zetten, te parsen en te exporteren als module. Om het daarna te importeren en gebruiken in mijn main.js. Dit bleek niet de beste manier. Dus heb ik geprobeerd de data vanuit de API rechtstreeks in te laden in mijn javascript. Dit lukte na een tijdje, alleen lukte het mij niet om de data vervolgens buiten de functie te gebruiken. Dit bleek omdat de functie gebruik maakt van een promise en dus asynchronous is. Hierdoor kwam de data niet snel genoeg in de variabele. Daarom heb ik er nu voor gekozen om de data telkens door te geven aan een andere functie, om het zo op te schonen.
 
 ### API data opschonen
-Na het oefenen met data opschonen.
+Na het oefenen met de data opschonen van de enquette, was ik er klaar voor om dit toe te passen binnen mijn concept. Voor mijn concept heb ik de data van het jaartal (date) nodig. Helaas is deze data in de database vrij 'vies'. Ik heb samen met Roy een lijstje opgesteld van wat er allemaal gebeuren om de data glad te strijken. Hierbij heb ik het volgende bedacht.
+
+**Algemeen**
+- Alles uppercase
+- Alle punten weghalen
+- Alle haakjes weg
+- Alle spaties weghalen
+- Alle CA weghalen
+- [*1] weghalen
+- “Voor “ weghalen
+
+**Gemiddelde twee jaartallen (2019 - 2020)**
+- Breken op streepje obv karakters & charAt(5) = “-”
+- Als dit klopt voer splitStringCalcAverage functie uit
+
+**Eeuw**
+Eeuw v.Chr. weghalen
+- 5e eeuw v.Chr.
+
+Eeuw weghalen met tweejaartallen
+- 9e-20e eeuw
+
+Eeuw weghalen met een jaartal
+- 19e eeuw
+
+Daarna moeten er nog meer dingen gebeuren, maar voor nu is dit een mooi lijstje om mee te beginnen. Wanneer alle data opgeschoond is, ga ik het gemiddelde van het tijdvak berekenen. Zodat er één jaartal uitkomt. Deze ga ik vervolgens filteren met het jaartal wat is gedraaid. Bekijk [API data opschonen](#) voor meer info hierover
+
+## Vrijdag
+### Voortgangsgesprek Danny en Laurens
