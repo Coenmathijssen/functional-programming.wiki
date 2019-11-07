@@ -51,6 +51,7 @@ function runQuery(url, query) {
       cleanDataYear(fetchedData)
     })
 }
+```
 
 Daarna loop ik door elk item heen met een forEach loop. Eerst verander ik elke data naar uppercase, zodat ik geen dingen dubbel hoef te doen in het vervolg. Daarna vervang ik alle punten met een lege string. Om vervolgens alle '(' en ')' te vervangen met een lege string. Na nog veel meer handelingen, return ik de fetchedData weer. Zo blijft deze functie functional en puur.
 ```javascript
