@@ -1,14 +1,14 @@
 ## Maandag - 4 nov
-Een nieuwe week, een nieuwe opdracht. De aankomende twee weken gaan we echt aan de slag met datavisualisatie. Namelijk in het D3.js framework. De planning is om de eerste twee weken een statische datavisualisatie te maken en deze weken vooral bezig te zijn met het ophalen en opschonen van data. Om vervolgens de laatste twee weken volop bezig te zijn met D3.
+Een nieuwe week, een nieuwe opdracht. De aankomende twee weken gaan we echt aan de slag met datavisualisatie. Namelijk in het D3.js framework. De planning is om de eerste twee weken een statische datavisualisatie te maken en deze weken vooral bezig te zijn met het ophalen en opschonen van data. Om vervolgens de laatste twee weken volop bezig te zijn met D3. Vandaag ging het voornamelijk over een concept bedenken, een repo aanmaken en de wiki een beetje bijwerken. 
 
 ### Spreker Rick over de opdracht
 Rick vertelde over een expositie die eraan komt en waarbij hij onze hulp nodig heeft. Hij zou graag willen tonen aan de bezoekers van de expositie wat de stichting nationaal museum wereldculturen nog meer voor objecten te bieden heeft. Hij zou dus graag een overview hebben waarin dit allemaal naar voren komt. Hier heeft hij een grote muur voor vrijgemaakt. Aan ons dus de taak om **een visualisatie te maken waarbij de gehele collectie naar voren komt en de bezoeker een idee krijgt van wat er nog meer is**
 
-Het is voor ons niet verplicht om deze opdracht aan te houden. We mogen ook een andere interactieve visualisatie maken met behulp van de database van objecten. Na deze informatie ben ik begonnen aan de idee generatie voor deze opdracht.
+Het is voor ons niet verplicht om deze opdracht aan te houden. We mogen ook een andere interactieve visualisatie maken met behulp van de database van objecten. Na deze informatie ben ik begonnen aan de idee generatie voor deze opdracht. Zie voor mijn concept generatie en uitleg over het gekozen concept [Idee generatie en gekozen idee](https://github.com/Coenmathijssen/functional-programming/wiki/Idee-generatie-en-gekozen-idee)
 
 ## Dinsdag - 5 nov
 ### Uitleg van Danny en Laurens 
-Functional en Object-oriented programming
+Danny en Laurens hebben in de ochtend uitleg gegeven hoe je data kan opschonen. Dit is uitgelegd door middel van een live coding session. Ik vond dit heel nuttig, omdat je door een denkproces wordt heen genomen en direct de achterliggende logica snapt. Daarna werd er nog verteld over het werkelijke verschil tussen Functional en Object-oriented programming. Over dat het beide een soort van filosofie is. Geen van beide zijn goed of fout. Het unieke van Javascript is wel dat je functies kan meegeven als parameters (in een andere functies). Javascript is hier vrij uniek in (in vergelijking tot andere programmeertalen) en hier leent functional programming zich dan weer heel goed voor. Voor een eigen onderzoek en bevindingen hierover, zie [functional vs object-oriented programming](#) 
 
 ### Feedback op concept
 Vandaag kregen we feedback op ons concept van Cindy en Rick. Aan beide personen heb ik mijn concept voorgelegd, omdat het de opdracht van Rick betreft en mij de feedback van Cindy ook nuttig acht. 
@@ -29,4 +29,9 @@ Na de live coding van Laurens leek het mij een mooie oefening om de studieschuld
 - Verder heb ik de data opgeschoond van de oogkleur. Ik heb de string weer veranderd in een array. Daarna heb ik gecheckt of er een hashtag in zat of niet. Wanneer dit er niet bij zat, heb ik er één voor geplaatst. Ook heb ik alles uppercase gemaakt. Wanneer de input niet valide was, heb ik alles veranderd naar 'wrong input'. Zie [oefenen data opschonen](#) voor uitleg met code.
 
 
-## 
+## Donderdag
+### Proberen de query in te laden om te gebruiken in Javascript
+Hier ben ik, tot het frustrerende toe,  het gros van de dag mee bezig geweest. Het lukte mij maar niet om de query  goed in te laden. Eerst heb ik geprobeerd de data gewoon als JSON te downloaden vanuit SPARQL. Om dit vervolgens in mijn project te zetten, te parsen en te exporteren als module. Om het daarna te importeren en gebruiken in mijn main.js. Dit bleek niet de beste manier. Dus heb ik geprobeerd de data vanuit de API rechtstreeks in te laden in mijn javascript. Dit lukte na een tijdje, alleen lukte het mij niet om de data vervolgens buiten de functie te gebruiken. Dit bleek omdat de functie gebruik maakt van een promise en dus asynchronous is. Hierdoor kwam de data niet snel genoeg in de variabele. Daarom heb ik er nu voor gekozen om de data telkens door te geven aan een andere functie, om het zo op te schonen.
+
+### API data opschonen
+Na het oefenen met data opschonen.
