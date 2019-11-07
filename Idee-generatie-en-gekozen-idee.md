@@ -1,5 +1,5 @@
 ### Idee generatie
-Met het praatje van Rick in mijn achterhoofd ben ik bezig geweest met de idee generatie.
+Met het praatje van Rick in mijn achterhoofd ben ik bezig geweest met de idee generatie. Ik heb eerst online de collectie bekeken ter inspiratie. Vanaf hier ben ik meerdere concepten gaan schetsen. Zo kwam ik uit op de volgende concepten:
 
 ![idee generatie-1](https://user-images.githubusercontent.com/43337909/68127646-9410c080-ff16-11e9-9f87-aecea005ac8c.jpg)
 ![idee generatie-2](https://user-images.githubusercontent.com/43337909/68127703-b276bc00-ff16-11e9-8d27-709fa0efcf81.jpg)
