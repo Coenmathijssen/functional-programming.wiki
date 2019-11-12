@@ -63,3 +63,10 @@ Daarna moeten er nog meer dingen gebeuren, maar voor nu is dit een mooi lijstje 
 
 ## Vrijdag
 ### Voortgangsgesprek Danny en Laurens
+Wheel of fortune met d3 maken, anders te karig. Wees concreet met wat gevisualiseerd gaat worden: lang en long laten kloppen op een vlak, eerlijke verdeling per gebied, etc.
+
+## Maandag
+Lectures, presentatie, data opschonen
+
+## Dinsdag
+Verder met data opschonen. Alles omgevormd om een .map te gebruiken in plaats van een .forEach. functioneler gemaakt. CleanCharacters, replaceChrist, replaceCenturies. 
