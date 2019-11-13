@@ -62,11 +62,8 @@ Eeuw weghalen met een jaartal
 Daarna moeten er nog meer dingen gebeuren, maar voor nu is dit een mooi lijstje om mee te beginnen. Wanneer alle data opgeschoond is, ga ik het gemiddelde van het tijdvak berekenen. Zodat er één jaartal uitkomt. Deze ga ik vervolgens filteren met het jaartal wat is gedraaid. Bekijk [API data opschonen](#) voor meer info hierover
 
 ## Vrijdag
+### Wiki bijgewerkt
+Vandaag heb ik een groot deel van de dag besteed om mijn wiki op orde te brengen. Ik merk dat ik het moeilijk vindt om dit bij te houden, omdat ik heel erg gefocust ben op het coderen. Dus ook vandaag moest ik dit weer even inhalen. Ik heb moeilijke onderwerpen beter toegelicht en mijn logboek aangevuld.
+
 ### Voortgangsgesprek Danny en Laurens
 Wheel of fortune met d3 maken, anders te karig. Wees concreet met wat gevisualiseerd gaat worden: lang en long laten kloppen op een vlak, eerlijke verdeling per gebied, etc.
-
-## Maandag
-Lectures, presentatie, data opschonen
-
-## Dinsdag
-Verder met data opschonen. Alles omgevormd om een .map te gebruiken in plaats van een .forEach. functioneler gemaakt. CleanCharacters, replaceChrist, replaceCenturies. 
