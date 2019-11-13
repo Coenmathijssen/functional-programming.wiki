@@ -1,0 +1,105 @@
+## Dinsdag 
+### Data opschonen
+#### Map vs forEach
+Vandaag ging ik weer vol goede moed verder met het opschonen van de data. Eerst gebruikte ik forEach om door mijn data heen te loopen. Ik kwam er in de ochtend achter dat dit eigenlijk helemaal niet handig is. Dit komt door twee fundamentele redenen:
+
+1. Ik wil de data écht net maken. Dat betekent dat ik het object van elk element ook veel 'schoner' wil weergeven. Nu staan er namelijk allemaal properties in die voor mij helemaal niet relevant zullen zijn. Daarnaast wil ik properties toevoegen, bijvoorbeeld om te kunnen zien of de data voor Christus is of niet. Dit maakt namelijk heel veel uit bij het opschonen. Ik kan natuurlijk geen properties toevoegen, dus dit moet anders.
+2. De data moet functioneel worden aangepast. Ik wil er voor zorgen dat de aangepaste data in een nieuwe array komt, zodat ik de oude niet aanpas. Dit is functioneler (geen side-effect) en handiger om gescheiden te houden. Daarnaast kan ik bovenstaande dan ook doen. 
+
+Daarom heb ik er voor gekozen om .map te gebruiken ipv forEach. Hierdoor klopte mijn structuur grotendeels niet meer en dus moest ik dit allemaal omvormen. Dit heeft veel tijd gekost, maar werkt uiteindelijk veel beter. Nu pas ik verschillende functies toe. De data die hieruit gereturned wordt, koppel ik aan de nieuwe properties van het nieuwe object binnen de map. Uiteindelijk return ik telkens dit object in de map, waardoor een nieuwe array gevormd wordt met de scone data.
+
+#### cleanCharacter
+Verder heb ik vandaag de data verder opgeschoond. Ik heb een cleanCharacter functie geschreven, waarbij alle gekke karakters (zoals ., ), (, en /) heb omgeschreven. Ik heb alle rare tekens vervangen voor een lege string. De '/' heb ik vervangen door een '-', omdat ik het allemaal in een consistent format wil hebben. Dit gebeurd allemaal op een functionele manier.
+
+#### Voor en na Christus
+Daarna heb ik alle 'BC' (voor Christus) en 'AD' (na Christus) aangepakt. In deze functie replace ik deze woorden met een lege string als ze voorkomen. Daarnaast maak ik een property aan in het object waarbij ik aangeef dat voor of na Christus true is voor deze objecten. Dit ga ik later nodig hebben:
+```javascript
+if (itemDate.value.includes('BC')) {
+    itemDate.bc = true
+    itemDate.value = itemDate.value.replace('BC', '')
+  }
+etc.
+```
+De overige objecten krijgen de properties 'bc' en 'ad' als false mee. 
+
+#### Eeuwen vervangen
+Als laatste vandaag heb ik alle dingen vervangen waar eeuw in staat. Ik heb de woorden 'eeeuw', 'eeuw' en 'century' vervangen door een lege string. Om vervolgens weer een property toe te voegen met century: true. Bij alle objecten waar deze woorden niet in staan, krijgen de century: false property. Dit wederom omdat ik dit later nodig ga hebben.
+
+## Woensdag
+### Laatste fase data opschonen
+In deze laatste fase van de data opschonen heb ik nog een hoop gedaan. Eerst heb ik alle '/' vervangen met een '-'. Daarna heb ik de valide data samengevoegd Wanneer de data het formaat dd-mm-jjjj, mm-dd-jjjj, d-m-jjjj, m-d-jjjj, etc. heeft, heb ik de data gesplit op de streepjes. Vervolgens heb ik alleen het jaartal gehouden en de rest weggegooid. Wanneer de data het format jjjj-jjjj heeft, heb ik dit weer gesplit op het streepje. Daarna heb ik het gemiddelde berekent en de twee strings samengevoegd tot één met dit gemiddelde met behulp van twee functies. Vervolgens heb ik alle karakters, behalve cijfers, uit elke string gegooid. Ik heb alle strings daarna met een functie omgegooid naar nummers. Om als laatste te checken of de overgebleven getallen een jaartal zijn: dus bijvoorbeeld 1900. Alle data die ik niet heb kunnen omvormen heb ik weggefilterd uit de array met filter. Ik kwam uiteindelijk uit op een succesvol conversie-ratio van 83%. 
+
+Check de [SPARQL data opschonen](#) voor een uitgebreide breakdown van de code. 
+
+Ik had graag nog meer willen opschonen, maar de data van de jaartallen is te divers en complex om binnen dit tijdsbestek allemaal om te vormen. Ik heb nu de keuze gemaakt om eindelijk met D3 te beginnen. Dit is tenslotte het belangrijkste van de opdracht.
+
+### Werken met D3
+#### Oefenen met de syntax en exploreren
+Ik begon met het leren begrijpen van de structuur en syntax van D3. Ik ben begonnen met twee tutorials over D3. Één beginners introductie video en één iets complexere. 
+- [Introductie van D3](https://www.youtube.com/watch?v=C4t6qfHZ6Tw&t=710s)
+- [Update pattern van D3](https://www.youtube.com/watch?v=IyIAR65G-GQ&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=12)
+
+Een aantal aantekeningen hiervan:
+```javascript
+// Selecteert de eerste die d3 vindt
+d3.select()
+
+// Selecteert ze allemaal
+d3.selectAll()
+
+// Met style kan je kleur aanpassen
+d3.select('h1').style('color', 'red')
+// Class toevoegen
+.attr('class', 'heading')
+// Textcontent veranderen
+.text('updated h1 tag')
+
+// Appenden van een elementen
+d3.select('body')
+.append('p')
+.text('hoi')
+
+d3.select('body')
+  .selectAll('p')
+  // De data koppelen aan D3
+  .data(finalArray)
+  .enter()
+  .append('p')
+
+  // Een functie om de data weer te geven
+  .text(function(d) { return d.date})
+```
+
+Vervolgens ben ik globaal door de documentatie gaan lezen, om de syntax nog een beetje beter te begrijpen. Na deze theorie te hebben gevolgd, was het tijd voor actie. Ik ben begonnen met oefenen door een hele simpele bar-chart te maken. Deze is er als volgt uitgekomen:
+```javascript
+let dataset = [80, 100, 56, 120, 180, 30, 40, 120, 160]
+  let svgWidth = 500, svgHeight = 300, barPadding = 5
+  let barWidth = (svgWidth / dataset.length)
+
+  let svg = d3.select('svg')
+    .attr('width', svgWidth)
+    .attr('height', svgHeight)
+
+  let barChart = svg.selectAll('rect')
+    .data(dataset)
+    .enter()
+    .append('rect')
+    .attr('y', function (d) {
+      return svgHeight - d
+    })
+    .attr('height', function (d) {
+      return d
+    })
+    .attr('width', barWidth - barPadding)
+    .attr('transform', function (d, i) {
+        var translate = [barWidth * i, 0]
+        return `translate(${translate})`
+    })
+```
+
+Hierbij heb ik een array met random waardes. Ik zet een width en height van m'n canvas (de SVG). Dan bereken ik de breedte van elke bar door de breedte van de svg te delen door de hoeveelheid items in de array. Dan koppel ik de width en height, koppel ik de de array aan de D3 data, en ga ik niet bestaande rectangles appenden. De y as wordt berekend door de svgHeight min de data te doen. De height is dan gewoon de data. Vervolgens maak ik de width van de staven de barWidth, min de padding. Daarna transform ik de staven even ver als dat ze breed zijn (met een loop).
+
+#### D3 toepassen voor mijn eigen project
+Voor mijn concept moet ik van de verschillende objecten de foto weergeven op de kaart (om later met hover nog titel en description te laten zien). Hiervoor kan ik het voorbeeld van Laurens perfect gebruiken. Ik heb deze gekopiëerd en heb een eigen 'VizHub' gemaakt. Ik heb het voorbeeld gekopiëerd en ben begonnen met dit lichtelijk aanpassen. Ik heb de stijling nu ietwat aangepast en heb mijn eigen query ingeladen. Ik moet nog fixen dat er foto's worden weergegeven in plaats van cirkels. Ook moet ik de opgeschoonde data nog gebruiken. Dit komt nu nog rechtsstreeks van de query. Hier ga ik morgen mee verder.
+
+<img width="641" alt="Screenshot 2019-11-13 at 17 25 19" src="https://user-images.githubusercontent.com/43337909/68783021-9f609c00-063a-11ea-9572-18ead4656376.png">
