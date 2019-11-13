@@ -1,3 +1,14 @@
+## Maandag
+### Twee lectures in Amsterdam
+Vandaag moesten we in Amsterdam zijn. Namelijk om twee gastcolleges bij te wonen. Deze waren absoluut interessant. De eerste ging echt over het proces wat je moet doorlopen om tot datavisualisaties te komen. Dit is een proces waarbij je telkens weer terug moet denken. De tweede ging over een freelancer die datavisualisaties maakte. Dit was meer interessant om te zien wat er mogelijk is, dan dat het direct enorm nuttig was. Zo heeft hij veel visualisaties gedaan voor de gemeente Amsterdam. Als voorbeeld had hij een spel bedacht waarbij je moet raden op welke plek in Amsterdam de foto was gemaakt. Vervolgens had hij deze data gevisualiseerd door weer te geven hoe ver mensen er gemiddeld vanaf zitten. Twee leuke lectures dus.
+
+### Uitleg over SVG en D3
+#### SVG
+Hierna kregen we van Laurens een uitgebreide uitleg over SVG en D3. Eerst werd er uitgelegd hoe SVG's zijn opgebouwd en hoe je dit kan manipuleren. Eigenlijk zijn SVG's wiskundige berekeningen om een (visueel eenvoudige) afbeelding weer te geven. Omdat de afbeelding berekend wordt, kan je deze oneindig schalen zonder in te leveren op kwaliteit. Na deze uitleg kregen we de opdracht om zelf te gaan 'tekenen' met SVG. Zo heb ik gespeeld met vierkanten: het roteren, de plaatsing en de kleur hiervan. 
+
+#### D3
+Daarna kregen we uitleg over D3. Laurens deed voor hoe de syntax eruit ziet. Hoe je elementen kan aanmaken, selecteren en kan manipuleren. D3 maakt SVG's voor je, die je volledig kan controleren. De syntax ziet er moeilijk uit, maar wanneer je dit eenmaal door hebt is het een enorm handige tool. Er wordt niet van ons verwacht om vanaf scratch D3 te schrijven, maar om voorbeelden te gebruiken en deze aan te passen naar je eigen use case. Ik ben hier vandaag verder niet zelfstandig mee bezig geweest, omdat mijn data nog verre van opgeschoond is.
+
 ## Dinsdag 
 ### Data opschonen
 #### Map vs forEach
