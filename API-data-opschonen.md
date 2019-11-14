@@ -220,6 +220,7 @@ function replaceCenturies (item) {
     itemDate.value = itemDate.value.replace('CENTURY', '')
     itemDate.century = true
   } else if (itemDate.value.includes('TH')) {
+    // Throw everything away after the 't'
     itemDate.value = itemDate.value.replace(/\t.*/, '')
     itemDate.century = true
   } else {
@@ -231,3 +232,99 @@ function replaceCenturies (item) {
 }
 ```
 
+### Alle overige letters weggooien
+Alle overige letters gooi ik met deze functie weg. Zo verwijder ik alle uitzonderingsgevallen die ik nog niet heb behandeld.
+```javascript
+// Replace all left letters with an empty string
+    itemDateValue = replaceWithWhichString(itemDateValue, /([a-zA-Z ])/g)
+```
+
+### Alle bruikbare jaartallen converteren tot één jaartal. Hierbij maak ik onderscheid tussen een aantal formats. Elk format staat beschreven met comments. In deze formats maak ik onderscheid door middel van de length van de string, of het nummers zijn of niet, een split en de hoeveelheid items na de split.
+```javascript
+function convertToYear (item) {
+  let itemDateValue = item.date.value
+
+  // Here I check if the date has this format: '01-2005'. I only keep the year (last four numbers)
+  if (itemDateValue.length === 7) {
+    let splittedArray = itemDateValue.split('-')
+    if (splittedArray[0] &&
+     splittedArray[1] &&
+      splittedArray[0].match(/^[0-9]+$/) != null &&
+      splittedArray[1].match(/^[0-9]+$/) != null) {
+      if (splittedArray[1].length === 4) {
+        item.date.value = splittedArray[0]
+      }
+    }
+  }
+
+  // Here I check if the date has this format: '1-2-2005'. I only keep the year (last four numbers)
+  if (itemDateValue.length === 8) {
+    let splittedArray = itemDateValue.split('-')
+    // Check if the array has 3 items, only contain numbers and if the last item in the array is a year
+    if (splittedArray[0] && splittedArray[1] && splittedArray[2] && splittedArray[0].match(/^[0-9]+$/) != null && splittedArray[1].match(/^[0-9]+$/) != null && splittedArray[2].match(/^[0-9]+$/) != null) {
+      if (splittedArray[2].length === 4) {
+        item.date.value = splittedArray[2]
+      }
+    }
+  }
+
+  if (itemDateValue.length === 9) {
+    let splittedArray = itemDateValue.split('-')
+    // Here I check if the date has this format: '1900-2000'. I split the two, count them up and divide them by 2.
+    // So I only keep one average number
+    if (splittedArray[0] && splittedArray[1] && splittedArray[0].match(/^[0-9]+$/) != null && splittedArray[1].match(/^[0-9]+$/) != null) {
+      if (splittedArray[0].length === 4 && splittedArray[1].length === 4) {
+        item.date.value = splitStringCalcAverage(itemDateValue)
+      }
+    }
+
+    // Here I check if the date has this format: '02-4-2000' or this format '2-04-2000'. I only keep the year (last four numbers)
+    if (splittedArray[0] && splittedArray[1] && splittedArray[2] && splittedArray[0].match(/^[0-9]+$/) != null && splittedArray[1].match(/^[0-9]+$/) != null && splittedArray[2].match(/^[0-9]+$/) != null) {
+      if (splittedArray[2].length === 4) {
+        item.date.value = splittedArray[2]
+      }
+    }
+  }
+
+  // Here I check if the date has this format: '02-05-2000'. I only keep the year (last four numbers)
+  if (itemDateValue.length === 10) {
+    let splittedArray = itemDateValue.split('-')
+    if (splittedArray[2] && splittedArray[2].length === 4) {
+      // console.log(item.date.value, splittedArray[2])
+      item.date.value = splittedArray[2]
+    } // Check if first array item is a year and only contains numbers
+    if (splittedArray[0].length === 4 && splittedArray[0].match(/^[0-9]+$/) != null) {
+      item.date.value = splittedArray[0]
+    }
+  }
+  return item
+}
+```
+
+### Het format '1900-2000' omzetten tot één
+Met deze functie voeg ik alle formats met twee jaartallen samen tot één. Ik split de string op het streepje en voer de `average()` functie uit. De average functie checkt of het een nummer is (door * 1 te doen), telt ze bij elkaar op en doet het gedeeld door twee. Dit gemiddelde wordt afgerond en teruggegeven aan splitStringCalcAverage. 
+
+```javascript
+// Merge the two arrays into one with the average function
+function splitStringCalcAverage (item) {
+  let splittedArray = item.split('-')
+  return average(splittedArray[0], splittedArray[1])
+}
+// Wiebe helped me with this function
+function average (a, b) {
+  // Multiply by 1 to make sure it's a number
+  return Math.round(((a * 1 + b * 1) / 2))
+}
+```
+
+### Alle strings omzetten naar getallen
+Als allerlaatste converteer ik alle strings naar getallen. Zo kan ik er mee rekenen en is het een echt jaartal. Dit doe ik met parseInt. Deze functie gooit ook nog alle letters weg, als die op de één of andere manier er nog in staan. Vervolgens wordt dit weer teruggegeven aan de overkoepelende functie.
+
+```javascript
+// Convert all left strings to number
+function convertToNumber (item) {
+  let itemDateValue = item.date.value
+  item.date.value = parseInt(itemDateValue)
+  return item
+}
+```
