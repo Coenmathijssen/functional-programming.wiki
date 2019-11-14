@@ -176,3 +176,43 @@ De foto's werden nu wel getoond, alleen niet in de map weergegeven. Na weer een 
 ```javascript
 .attr('xlink:href', d => d.imageLink.value)
 ``` 
+
+### D3 werkend krijgen met de opgeschoonde data
+D3 werkt nu goed met het voorbeeld van Laurens, maar nu moet ik het nog werkend krijgen met mijn eigen opgeschoonde dataset. Ik vind het altijd moeilijk om zulke grote stukken code samen te voegen, omdat ik er snel een handje van heb om het overzicht kwijt te raken. Ook nu gebeurde dit weer. Ik wist eerst even niet wat nou waar moest en wanneer ik de data beschikbaar kon stellen. Na het even uit te tekenen kwam ik erachter dat in de laatste .then in de promise de opgehaalde data wordt gebruikt met D3. Het was dus een kwestie om in de laatste .then de functie op te roepen om de de data op te schonen. In de parameters geef ik dan de gefetchde data mee.
+```javascript 
+function plotLocations() {
+  fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
+    .then(res => res.json())
+  	.then(json => {
+      let fetchedData = json.results.bindings
+
+      fetchedData.forEach(item => {
+        item.imageLink.value = item.imageLink.value.replace('http', 'https')
+      })
+      return fetchedData
+    })
+    .then(fetchedData => {
+    	let newData = cleanDataYear(fetchedData)
+
+    
+    	console.log('data: ', newData)
+      
+    	svg
+    	.selectAll('circle')
+    	.data(newData)
+    	.enter()
+... Irrelevante code voor dit gedeelte 
+```
+De fetchedData (rauwe opgehaalde data) geef ik dus mee aan de then. Daarna kan ik de functie runnen, waar alle functies in staan om de data op te schonen. Al deze functies returnen de opgeschoonde data, om vervolgens de gehele opgeschoonde array te returnen met de cleanData() functie. De array sla ik op in een waarde. Vervolgens kan ik deze array weer doorgeven aan de `.data(newData)`. Nu kan ik er mee werken in D3! 
+
+De data had ik al helemaal opgeschoond en in een net object gezet. De volgende opschoning van Laurens uit het voorbeeld is nu dus overbodig geworden en kan ik weghalen:
+```javascript 
+results.forEach(result => {
+        result.lat = Number(result.lat.value)
+        result.long = Number(result.long.value)
+        result.imageLink.value = result.imageLink.value.replace('http', 'https')
+      })   
+```
+
+### Verder werken aan Wiki
+Ook ben ik vandaag weer bezig geweest met mijn wiki bijwerken. Zo heb ik mijn logboek weer verder toegelicht. Daarnaast heb ik verder toegelicht hoe ik de data opschoon (stap voor stap) en hoe ik bezig ben geweest met D3. Dit is te vinden op de bijbehorende pages. 
