@@ -111,6 +111,68 @@ let dataset = [80, 100, 56, 120, 180, 30, 40, 120, 160]
 Hierbij heb ik een array met random waardes. Ik zet een width en height van m'n canvas (de SVG). Dan bereken ik de breedte van elke bar door de breedte van de svg te delen door de hoeveelheid items in de array. Dan koppel ik de width en height, koppel ik de de array aan de D3 data, en ga ik niet bestaande rectangles appenden. De y as wordt berekend door de svgHeight min de data te doen. De height is dan gewoon de data. Vervolgens maak ik de width van de staven de barWidth, min de padding. Daarna transform ik de staven even ver als dat ze breed zijn (met een loop).
 
 #### D3 toepassen voor mijn eigen project
-Voor mijn concept moet ik van de verschillende objecten de foto weergeven op de kaart (om later met hover nog titel en description te laten zien). Hiervoor kan ik het voorbeeld van Laurens perfect gebruiken. Ik heb deze gekopiëerd en heb een eigen 'VizHub' gemaakt. Ik heb het voorbeeld gekopiëerd en ben begonnen met dit lichtelijk aanpassen. Ik heb de stijling nu ietwat aangepast en heb mijn eigen query ingeladen. Ik moet nog fixen dat er foto's worden weergegeven in plaats van cirkels. Ook moet ik de opgeschoonde data nog gebruiken. Dit komt nu nog rechtsstreeks van de query. Hier ga ik morgen mee verder.
+Voor mijn concept moet ik van de verschillende objecten de foto weergeven op de kaart (om later met hover nog titel en description te laten zien). Hiervoor kan ik het voorbeeld van Laurens perfect gebruiken. Ik heb deze gekopiëerd en heb een eigen 'VizHub' gemaakt. Ik heb het voorbeeld gekopiëerd en ben begonnen met dit lichtelijk aanpassen. Ik heb de stijling nu ietwat aangepast en heb mijn eigen query ingeladen. Ik moet nog fixen dat er foto's worden weergegeven in plaats van cirkels. Ook moet ik de opgeschoonde data nog gebruiken. Dit komt nu nog rechtstreeks van de query. Hier ga ik morgen mee verder.
 
 <img width="641" alt="Screenshot 2019-11-13 at 17 25 19" src="https://user-images.githubusercontent.com/43337909/68783021-9f609c00-063a-11ea-9572-18ead4656376.png">
+
+## Donderdag
+### Format opgeschoonde data optimaliseren
+Ik had de data al netjes opgeschoond, alleen is deze nog niet netjes opgeslagen in mijn nieuwe array. Er stonden nog onnodige properties in en bepaalde properties ontbraken. Daarom heb ik nu mijn eigen query gebruikt. Hiervoor gebruikte ik een query die alles ophaalt, om zo alle mogelijke 'vieze' data te kunnen bekijken en opschonen. Voor mijn query heb ik een afbeelding, land, long, lat, titel, description en categorie nodig. Mijn format ziet er hierdoor als volgt uit:
+
+<img width="821" alt="Screenshot 2019-11-14 at 12 57 53" src="https://user-images.githubusercontent.com/43337909/68855433-7e518700-06de-11ea-802f-f46196294abb.png">
+
+Dit heb ik gedaan door na mijn map functie een object te returnen met de nieuwe (bewerkte) data. Voor die bewerkte data heb ik allemaal functies uitgevoerd om het op te schonen. Zie hiervoor het kopje 
+[API data opschonen](https://github.com/Coenmathijssen/functional-programming/wiki/API-data-opschonen)
+
+Mijn map opzet voor het nieuwe object ziet er als volgt uit:
+```javascript
+let newData = fetchedData.map(item => {
+    let itemDateValue = item.date.value
+    
+    // ALLEMAAL FUNCTIES...
+
+    return {
+      id: item.cho.value,
+      image: item.imageLink.value,
+      title: item.title.value,
+      description: item.desc.value,
+      year: item.date.value,
+      dateInfo: {
+        type: item.date.type,
+        bc: item.date.bc,
+        ad: item.date.ad,
+        century: item.date.century
+      },
+      country: item.placeName.value,
+      geoLocation: {
+        long: item.long.value,
+        lat: item.lat.value
+      }
+    }
+```
+
+### Verder met D3
+Vandaag ben ik ook weer verder gegaan met het werkend krijgen van D3 voor mijn concept. Ik ben hiervoor weer doorgegaan met het voorbeeld van Laurens. Mijn eerste doel was om plaatjes weer te geven in plaats van cirkels (nog niet vanuit mijn eigen data, dat is stap 2). Na lang proberen kwam ik erachter dat een foto kan doorgeven door middel van de xlink:href in een attr. Zo kan je dus de cirkel vervangen door een foto. 
+```javascript
+svg
+        .selectAll('circles')
+        .data(results)
+        .enter()
+        .append('image')
+        //.attr('class', 'img')
+        .attr('cx', function(d) {
+          return projection([d.long, d.lat])[0]
+        })
+        .attr('cy', function(d) {
+          return projection([d.long, d.lat])[1]
+        })
+        .attr('r', '5px')
+        .attr('xlink:href', 'TESTAFBEELDING')
+        .attr('width', 200)
+        .attr('height', 200)
+```
+
+De foto's werden nu wel getoond, alleen niet in de map weergegeven. Na weer een frustrerende Google zoektocht kwam ik erachter dat 'cx' en 'cy' attributen alleen werken bij cirkels (vandaar de c). Wanneer je dit weghaalt, komt de foto op de plek waar het specifieke object vandaan komt. Dit werkt nu dus! De vervolg stap is om de echte foto weer te geven, in plaats van een stock foto. Dit was opzich vrij simpel om te doen. Door de 'TESTAFBEELDING' te vervangen vervangen met een functie. In deze functie zorg ik dat de data van de image voor elk project wordt doorgegeven in de href. Let wel, dit is nog niet mijn opgeschoonde array. De properties gaan dus nog veranderen. Dit werkt als volgt:
+```javascript
+.attr('xlink:href', d => d.imageLink.value)
+``` 
