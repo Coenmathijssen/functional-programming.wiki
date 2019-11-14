@@ -328,3 +328,53 @@ function convertToNumber (item) {
   return item
 }
 ```
+
+### Alle data opslaan in een nieuw object 
+Nadat alle functies zijn afgevuurd, sla ik de nieuwe data één voor één op in een object. Dit object is nu schoon en alle bewerkte data staat erin. Deze objecten zijn dus gemapped in een nieuwe array: newData. Dit kan ik nu gebruiken om mee verder te werken!
+
+```javascript 
+function cleanDataYear (fetchedData) {
+  let newData = fetchedData.map(item => {
+    let itemDateValue = item.date.value
+
+    // Transform all elements to uppercase
+    item.date.value = itemDateValue.toUpperCase()
+
+    // Replace all bc and ad with an empty string and turn the corresponding properties into true
+    item = replaceChrist(item)
+
+    // Replace all unnecessary characters with an empty string
+    item.date.value = cleanCharacter(item)
+
+    // Replace all 'eeuwen' en 'centuries' with an empty string
+    item = replaceCenturies(item)
+
+    // Replace all left letters with an empty string
+    itemDateValue = replaceWithWhichString(itemDateValue, /([a-zA-Z ])/g)
+
+    // Clean data if they have this format: 12-03-1990, or this format: 1900-2000. Returns the (average) year
+    item = convertToYear(item)
+
+    // Convert all strings to numbers
+    item = convertToNumber(item)
+
+    return {
+      id: item.cho.value,
+      image: item.imageLink.value,
+      title: item.title.value,
+      description: item.desc.value,
+      year: item.date.value,
+      dateInfo: {
+        type: item.date.type,
+        bc: item.date.bc,
+        ad: item.date.ad,
+        century: item.date.century
+      },
+      country: item.placeName.value,
+      geoLocation: {
+        long: item.long.value,
+        lat: item.lat.value
+      }
+    }
+  })
+```
