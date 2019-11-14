@@ -1,3 +1,4 @@
+## Proces 
 Na het oefenen met de data opschonen van de enquette, was ik er klaar voor om dit toe te passen binnen mijn concept. Voor mijn concept heb ik de data van het jaartal (date) nodig. Helaas is deze data in de database vrij 'vies'. Ik heb samen met Roy een lijstje opgesteld van wat er allemaal gebeuren om de data glad te strijken. Hierbij heb ik het volgende bedacht.
 
 ### lijstje
@@ -71,3 +72,162 @@ function cleanDataYear (fetchedData) {
   return fetchedData
 }
 ```
+Ik kwam erachter dat een forEach loop eigenlijk helemaal niet handig is. Dit komt door twee fundamentele redenen:
+
+1. Ik wil de data écht net maken. Dat betekent dat ik het object van elk element ook veel 'schoner' wil weergeven. Nu staan er namelijk allemaal properties in die voor mij helemaal niet relevant zullen zijn. Daarnaast wil ik properties toevoegen, bijvoorbeeld om te kunnen zien of de data voor Christus is of niet. Dit maakt namelijk heel veel uit bij het opschonen. Ik kan natuurlijk geen properties toevoegen, dus dit moet anders.
+2. De data moet functioneel worden aangepast. Ik wil er voor zorgen dat de aangepaste data in een nieuwe array komt, zodat ik de oude niet aanpas. Dit is functioneler (geen side-effect) en handiger om gescheiden te houden. Daarnaast kan ik bovenstaande dan ook doen.
+
+Daarom heb ik er voor gekozen om .map te gebruiken ipv forEach. Hierdoor klopte mijn structuur grotendeels niet meer en dus moest ik dit allemaal omvormen. Dit heeft veel tijd gekost, maar werkt uiteindelijk veel beter. Nu pas ik verschillende functies toe. De data die hieruit gereturned wordt, koppel ik aan de nieuwe properties van het nieuwe object binnen de map. Uiteindelijk return ik telkens dit object in de map, waardoor een nieuwe array gevormd wordt met de scone data.
+
+## Uitleg stuk voor stuk
+Eerst fetch ik de data zoals ik al eerder heb gedaan. Het verschil is deze keer dat ik de data niet opsla in de data() zoals dat bij Vue wel het geval was.
+### Overkoepelende functie
+```javascript
+function runQuery (url, query, cb) {
+  // Call the url with the query attached, output data
+  fetch(url + '?query=' + encodeURIComponent(query) + '&format=json')
+    .then(res => res.json())
+    .then(json => {
+      let fetchedData = json.results.bindings
+
+      //Replace "http" in the img url to "https". Wiebe helped me with this code.
+      fetchedData.forEach(item => {
+        item.imageLink.value = item.imageLink.value.replace('http', 'https')
+      })
+
+      console.log('fetchedData: ', fetchedData)
+      return fetchedData
+    })
+    .then(fetchedData => {
+      let newData = cleanDataYear(fetchedData)
+      console.log('testingg: ', newData)
+
+    })
+}
+```
+Vervolgens roep ik de functie `cleanDataYear()` aan. Hierin geef ik de de opgehaalde data mee. Met deze functie worden heel veel andere functies afgevuurd om de data op te schonen. Dit gebeurt allemaal in een map. Zo kan ik één voor één de objecten opschonen met een functie. Ik zal één voor één door de functies heen lopen. Ik begin in ieder geval met alles naar uppercase maken. Vervolgens run ik andere functies. Dit is de gehele functie: 
+```javascript
+function cleanDataYear (fetchedData) {
+  let newData = fetchedData.map(item => {
+    let itemDateValue = item.date.value
+
+    // Transform all elements to uppercase
+    item.date.value = itemDateValue.toUpperCase()
+
+    // Replace all bc and ad with an empty string and turn the corresponding properties into true
+    item = replaceChrist(item)
+
+    // Replace all unnecessary characters with an empty string
+    item.date.value = cleanCharacter(item)
+
+    // Replace all 'eeuwen' en 'centuries' with an empty string
+    item = replaceCenturies(item)
+
+    // Replace all left letters with an empty string
+    item.date.value = replaceWithWhichString(itemDateValue, /([a-zA-Z ])/g)
+ 
+    // Clean data if they have this format: 12-03-1990, or this format: 1900-2000. Returns the (average) year
+    item = convertToYear(item)
+
+    // Convert all strings to numbers
+    item = convertToNumber(item)
+
+    return {
+      id: item.cho.value,
+      image: item.imageLink.value,
+      title: item.title.value,
+      description: item.desc.value,
+      year: item.date.value,
+      dateInfo: {
+        type: item.date.type,
+        bc: item.date.bc,
+        ad: item.date.ad,
+        century: item.date.century
+      },
+      country: item.placeName.value,
+      geoLocation: {
+        long: item.long.value,
+        lat: item.lat.value
+      }
+    }
+  })
+```
+
+### replaceChrist functie 
+Hier schoon ik de data op die voor Christus of na Christus in de naam heeft. Deze haal ik weg en replace ik met een empty string. Wel geef ik een property mee aan de objecten die een voor Christus bevatten, deze noem ik bc. Degene die een na Christus bevatten, noem ik ac. De overige objecten geef ik beide een false waarde. Zo kan ik hier later nog rekening mee houden bij het goed omzetten van deze jaartallen. De berekeningen hiervan zijn namelijk anders.
+```javascript
+// Cleans all data which contain a before and after Christ.
+// I create a property to the keep in mind that the year was before or after Christ. I will need this later in my data cleaning.
+function replaceChrist (item) {
+  let itemDate = item.date
+  if (itemDate.value.includes('BC')) {
+    itemDate.bc = true
+    itemDate.value = itemDate.value.replace('BC', '')
+  }
+  if (itemDate.value.includes('AD')) {
+    itemDate.ad = true
+    itemDate.value = itemDate.value.replace('AD', '')
+  } else {
+    itemDate.bc = false
+    itemDate.ad = false
+  }
+  item.date = itemDate
+  return item
+}
+```
+
+### cleanCharacter functie
+Met de `cleanCharacter()` functie vervang ik alle rare tekens. Alle rare tekens die ik had gevonden zijn de '.', ')', '(' en '/'. De slash vervang ik met een streepje, zodat het format van elke datum hetzelfde is. Om de string te vervangen gebruik ik een andere functie.
+```javascript 
+function cleanCharacter (item) {
+  let itemDateValue = item.date.value
+
+  // Replace the dot, (, ) and /
+  itemDateValue = replaceWithWhichString(itemDateValue, /\./g)
+  itemDateValue = replaceWithWhichString(itemDateValue, /[()]/g)
+  itemDateValue = replaceWithWhichString(itemDateValue, /[()]/g)
+  itemDateValue = replaceWithWhichString(itemDateValue, /\s/g)
+  itemDateValue = replaceWithWhichString(itemDateValue, /\?/g)
+  itemDateValue = replaceWithWhichString(itemDateValue, /\//g, '-')
+
+  // Replace all left letters with an empty string
+  itemDateValue = replaceWithWhichString(itemDateValue, /([a-zA-Z ])/g)
+
+  return itemDateValue
+}
+```
+
+Met deze functie vervang ik alle karakters die je invoert met een ander karakter dat je invoert. Deze wordt hierboven de hele tijd aangeroepen. De replacedString parameter krijgt een default van een lege string, omdat dit slechts in één geval een ander karakter hoeft te worden. Zo kan ik deze functie hergebruiken en wordt het functioneel.
+```javascript 
+// A function for replacing a character with a string. The replaced string will be empty by default,
+// because this happens most of the time.
+function replaceWithWhichString (item, specialCharacter, replacedString = '') {
+  return item.replace(specialCharacter, replacedString)
+}
+```
+
+### replaceCenturies
+Met de replaceCenturies functie doe ik eigenlijk precies hetzelfde als de replaceChrist functie. Hierbij vervang ik alleen de woorden 'eeeuw', 'eeuw' en 'century' met een lege string. Weer sla ik deze uitzondering wel op als property, zodat ik weet dat ik hier anders mee moet rekenen dan de rest van de data.
+
+```
+// Here I replace all years which has a century in them with an empty string. Again, I create a property to keep in mind
+// it had a century in it. I will need this later for the data cleaning
+function replaceCenturies (item) {
+  let itemDate = item.date
+  if (itemDate.value.includes('EEEUW') || itemDate.value.includes('EEUW') || itemDate.value.includes('CENTURY')) {
+    itemDate.value = itemDate.value.replace('EEEUW', '')
+    itemDate.value = itemDate.value.replace('EEUW', '')
+    itemDate.value = itemDate.value.replace('CENTURY', '')
+    itemDate.century = true
+  } else if (itemDate.value.includes('TH')) {
+    itemDate.value = itemDate.value.replace(/\t.*/, '')
+    itemDate.century = true
+  } else {
+    itemDate.century = false
+  }
+  item.date = itemDate
+  // console.log(itemDate)
+  return item
+}
+```
+
