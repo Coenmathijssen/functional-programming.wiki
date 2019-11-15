@@ -378,3 +378,36 @@ function cleanDataYear (fetchedData) {
     }
   })
 ```
+
+# Hoe heb ik geprobeerd mijn code functioneel te maken? 
+**Een kleine recap**
+De kern van functional programming (FP): een proces waarbij code geschreven wordt door middel van pure functies, waarbij een gedeelde staat, aanpasbare data en side-effects worden vermeden. Een functie is puur wanneer de functie altijd dezelfde output geeft, met dezelfde input. Daarnaast moet het dus geen side-effects hebben.
+
+**Hoe heb ik dit toegepast?**
+Ik heb één master functie die één voor één andere functies uitvoert. Deze functies returnen allemaal uiteindelijk één ding: namelijk de data na de bewerking. Hierdoor ontstaat nergens side effects: alleen de data die meegegeven wordt in de parameter (in dit geval elk object van de array) wordt tekens bewerkt. Zo hou ik mijn functies schoon en functioneel. Wanneer ik merkte dat ik een taak vaak moest uitvoeren, heb ik dit in een aparte functie geschreven. Bijvoorbeeld:
+```javascript
+  itemDateValue = replaceWithWhichString(itemDateValue, /\./g)
+  itemDateValue = replaceWithWhichString(itemDateValue, /[()]/g)
+  itemDateValue = replaceWithWhichString(itemDateValue, /[()]/g)
+  itemDateValue = replaceWithWhichString(itemDateValue, /\s/g)
+  itemDateValue = replaceWithWhichString(itemDateValue, /\?/g)
+  itemDateValue = replaceWithWhichString(itemDateValue, /\//g, '-')
+
+function replaceWithWhichString (item, specialCharacter, replacedString = '') {
+  return item.replace(specialCharacter, replacedString)
+}
+```
+
+Zo voorkom ik DRY en maak ik er een algemene functie van. Ook probeer ik waar het kan, zoveel mogelijk data binnen de functie mee te geven in parameters. Bijvoorbeeld:
+```javascript
+function splitStringCalcAverage (item) {
+  let splittedArray = item.split('-')
+  return average(splittedArray[0], splittedArray[1])
+}
+// Wiebe helped me with this function
+function average (a, b) {
+  // Multiply by 1 to make sure it's a number
+  return Math.round(((a * 1 + b * 1) / 2))
+}
+```
+Zo zorg ik ervoor dat de functie ook met andere data toepasbaar blijf en probeer ik het zoveel mogelijk te abstraheren. Het vervelende is alleen dat de jaartallen die ik bewerk super specifieke data is. In veel gevallen heeft het dus niet heel veel zin om enorm functioneel te maken. De functie is namelijk voor dit hele specifieke geval geschreven. Zo kon ik een aantal functies (zoals degene met heel veel if statements) wel functioneler maken, alleen had ik het gevoel dat het niet zoveel zin zou hebben. De functie is namelijk extreem specifiek en daarom niet super geschikt om functioneel te maken.
