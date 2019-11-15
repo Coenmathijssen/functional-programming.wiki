@@ -5,6 +5,18 @@ Vandaag moesten we in Amsterdam zijn. Namelijk om twee gastcolleges bij te wonen
 ### Uitleg over SVG en D3
 #### SVG
 Hierna kregen we van Laurens een uitgebreide uitleg over SVG en D3. Eerst werd er uitgelegd hoe SVG's zijn opgebouwd en hoe je dit kan manipuleren. Eigenlijk zijn SVG's wiskundige berekeningen om een (visueel eenvoudige) afbeelding weer te geven. Omdat de afbeelding berekend wordt, kan je deze oneindig schalen zonder in te leveren op kwaliteit. Na deze uitleg kregen we de opdracht om zelf te gaan 'tekenen' met SVG. Zo heb ik gespeeld met vierkanten: het roteren, de plaatsing en de kleur hiervan. 
+```html
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="100%" height="100%" fill="black"/>
+  <rect x="0" y="0" width="50%" height="50%" fill="yellow"/>
+  <rect x="50" y="50" width="50%" height="50%" fill="blue"/>
+  <rect x="25" y="25" width="25%" height="25%" fill="green"/>
+  <rect x="50" y="50" width="25%" height="25%" fill="purple"/>
+  <rect x="44" y="44" width="12.5%" height="12.5%" fill="orange"/ transform = "translate(-10, 3.8) rotate(45 60 60)">
+    <rect x="44" y="44" width="12.5%" height="12.5%" fill="red"/ transform = "translate(-10, 3.8) rotate(45 60 60)">
+  <circle cx="50%" cy="50%" r="4" fill="white"/>
+</svg>
+```
 
 #### D3
 Daarna kregen we uitleg over D3. Laurens deed voor hoe de syntax eruit ziet. Hoe je elementen kan aanmaken, selecteren en kan manipuleren. D3 maakt SVG's voor je, die je volledig kan controleren. De syntax ziet er moeilijk uit, maar wanneer je dit eenmaal door hebt is het een enorm handige tool. Er wordt niet van ons verwacht om vanaf scratch D3 te schrijven, maar om voorbeelden te gebruiken en deze aan te passen naar je eigen use case. Ik ben hier vandaag verder niet zelfstandig mee bezig geweest, omdat mijn data nog verre van opgeschoond is.
